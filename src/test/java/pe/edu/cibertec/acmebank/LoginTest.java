@@ -96,6 +96,25 @@ public class LoginTest {
         assertEquals("Credenciales inválidas", mensaje);
     }
 
+    @Test
+    void verificarCamposObligatorios() {
+
+        // Arrange: mantener los campos vacíos
+        driver.findElement(By.id("username")).clear();
+        driver.findElement(By.id("password")).clear();
+
+        // Act: presionar el botón de inicio de sesión
+        driver.findElement(By.id("loginBtn"))
+                .click();
+
+        // Obtener el mensaje mostrado en pantalla
+        String mensaje = driver.findElement(By.id("mensaje"))
+                .getText();
+
+        // Assert: comprobar el resultado esperado
+        assertEquals("Todos los campos son obligatorios", mensaje);
+    }
+
     @AfterEach
     void cerrarSesion() {
 
