@@ -74,6 +74,28 @@ public class LoginTest {
         assertEquals("Bienvenido, admin", mensaje);
     }
 
+    @Test
+    void verificarCredencialesInvalidas() {
+
+        // Arrange: ingresar credenciales incorrectas
+        driver.findElement(By.id("username"))
+                .sendKeys("usuarioIncorrecto");
+
+        driver.findElement(By.id("password"))
+                .sendKeys("00000");
+
+        // Act: presionar el botón de inicio de sesión
+        driver.findElement(By.id("loginBtn"))
+                .click();
+
+        // Obtener el mensaje mostrado en pantalla
+        String mensaje = driver.findElement(By.id("mensaje"))
+                .getText();
+
+        // Assert: comprobar el resultado esperado
+        assertEquals("Credenciales inválidas", mensaje);
+    }
+
     @AfterEach
     void cerrarSesion() {
 
