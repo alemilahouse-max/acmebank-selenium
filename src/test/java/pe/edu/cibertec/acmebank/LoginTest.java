@@ -1,10 +1,13 @@
+
 package pe.edu.cibertec.acmebank;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
 
 import java.time.Duration;
 import java.nio.file.Path;
@@ -47,6 +50,28 @@ public class LoginTest {
                 "ACME Bank - Login",
                 driver.getTitle()
         );
+    }
+
+    @Test
+    void verificarInicioSesionExitoso() {
+
+        // Arrange: ingresar las credenciales
+        driver.findElement(By.id("username"))
+                .sendKeys("admin");
+
+        driver.findElement(By.id("password"))
+                .sendKeys("12345");
+
+        // Act: presionar el botón de inicio de sesión
+        driver.findElement(By.id("loginBtn"))
+                .click();
+
+        // Obtener el mensaje mostrado en pantalla
+        String mensaje = driver.findElement(By.id("mensaje"))
+                .getText();
+
+        // Assert: comprobar el resultado esperado
+        assertEquals("Bienvenido, admin", mensaje);
     }
 
     @AfterEach
